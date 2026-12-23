@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #123d26;
+  --color-deep-green: #0b2e1b;
+  --color-primary-green: #228b45;
+  --color-fresh-green: #55b76a;
+  --color-light-green: #ddf3df;
+  --color-soft-grey: #f4f7f4;
+
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --forest: #123d26;
+  --deep-green: #0b2e1b;
+  --primary-green: #228b45;
+  --fresh-green: #55b76a;
+  --light-green: #ddf3df;
+  --soft-grey: #f4f7f4;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  font-family: var(--font-sans);
+  color: var(--deep-green);
+  background-color: var(--deep-green);
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Fixed agricultural background on desktop where supported */
+.agri-bg-layer {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+}
+
+@media (min-width: 1024px) {
+  .agri-bg-layer {
+    background-attachment: fixed;
+  }
+}
+
+/* Premium glassmorphism surface tokens */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.87);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(34, 139, 69, 0.18);
+  box-shadow: 0 12px 32px rgba(11, 46, 27, 0.14);
+}
+
+.glass-panel-solid {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(34, 139, 69, 0.16);
+  box-shadow: 0 10px 28px rgba(11, 46, 27, 0.12);
+}
+
+.glass-sidebar {
+  background: linear-gradient(180deg, rgba(11, 46, 27, 0.9) 0%, rgba(18, 61, 38, 0.86) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-right: 1px solid rgba(221, 243, 223, 0.14);
+}
+
+.glass-dark {
+  background: rgba(11, 46, 27, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(221, 243, 223, 0.2);
+}
+
+.btn-agri-primary {
+  background: linear-gradient(135deg, #228b45 0%, #3aa357 55%, #55b76a 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(34, 139, 69, 0.28);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-agri-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+  box-shadow: 0 8px 22px rgba(34, 139, 69, 0.36);
+}
+
+.btn-agri-primary:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.btn-agri-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Official-style Sign in with Google button */
+.gsi-material-button {
+  user-select: none;
+  background-color: #ffffff;
+  border: 1px solid #d5e1d7;
+  border-radius: 10px;
+  color: #1f2937;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  height: 44px;
+  padding: 0 20px;
+  gap: 12px;
+  transition: background-color 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+  box-shadow: 0 4px 14px rgba(11, 46, 27, 0.14);
+}
+
+.gsi-material-button:hover:not(:disabled) {
+  background-color: #f8fbf8;
+  border-color: #228b45;
+  box-shadow: 0 6px 18px rgba(11, 46, 27, 0.2);
+}
+
+.gsi-material-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom scrollbars for sidebar & data panels */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(34, 139, 69, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 139, 69, 0.55);
+}
+
+@keyframes agriFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-transition {
+  animation: agriFadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}

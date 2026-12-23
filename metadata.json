@@ -1,0 +1,6 @@
+{
+  "name": "AgriBot",
+  "description": "Precision agricultural robotics dashboard for ESP32 sensor monitoring, robot control, seed sowing, crop spraying, Google Maps GPS field tracking, analytics, and Gmail alerts.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
